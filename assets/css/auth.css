@@ -1,0 +1,16 @@
+.auth-layout { display: flex; flex-direction: column; justify-content: center; }
+.logo-container { text-align: center; margin-bottom: 50px; }
+.logo-container h1 { font-size: 2.5rem; }
+.logo-container span { color: var(--primary); }
+.logo-container p { color: var(--text-muted); margin-top: 5px; }
+
+.auth-box { 
+    background: var(--card-bg); 
+    padding: 30px 20px; 
+    border-radius: 20px; 
+    text-align: center; 
+    border: 1px solid var(--border-color);
+}
+.auth-box h2 { margin-bottom: 20px; }
+
+.helper-text { font-size: 0.8rem; color: var(--text-muted); text-align: center; margin-top: 15px; }

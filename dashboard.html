@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PaybooPayment | Dashboard</title>
+    <link rel="stylesheet" href="assets/css/global.css">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+    <link rel="stylesheet" href="assets/css/modals.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        
+        <header class="dash-header">
+            <div class="user-info">
+                <div class="avatar"><span id="user-initial">U</span></div>
+                <div>
+                    <p class="greeting">Hello,</p>
+                    <h3 id="display-username">User</h3>
+                </div>
+            </div>
+            <div class="header-actions">
+                <label class="switch" title="Toggle Light/Dark Mode">
+                    <input type="checkbox" id="theme-toggle-checkbox">
+                    <span class="slider round"></span>
+                </label>
+                <button id="logout-btn" class="icon-btn">Logout</button>
+            </div>
+        </header>
+
+        <div class="balance-card">
+            <p>Total Balance</p>
+            <h2 id="display-balance">৳ 0.00</h2>
+        </div>
+
+        <div class="actions-grid">
+            <button class="action-btn" id="open-send-modal">📤 Send</button>
+            <button class="action-btn" id="open-add-modal">📥 Add</button>
+            <button class="action-btn" id="open-bill-modal">📄 Bills</button>
+        </div>
+
+        <div class="transactions-section">
+            <div class="trans-header">
+                <h3>Transactions</h3>
+                <div class="filters">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="in">In</button>
+                    <button class="filter-btn" data-filter="out">Out</button>
+                </div>
+            </div>
+            <div id="transaction-list"></div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="send-modal">
+        <div class="modal-card">
+            <div class="modal-header"><h3>Send Money</h3><button class="close-modal">×</button></div>
+            <div class="modal-body">
+                <input type="text" id="send-recipient" placeholder="Recipient Username" autocomplete="off">
+                <div class="amount-group"><span>৳</span><input type="number" id="send-amount" placeholder="0.00"></div>
+                <button class="primary-btn" id="confirm-send">Send</button>
+                <p id="send-error" class="error-msg"></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="add-modal">
+        <div class="modal-card">
+            <div class="modal-header"><h3>Add Funds</h3><button class="close-modal">×</button></div>
+            <div class="modal-body">
+                <div class="amount-group"><span>৳</span><input type="number" id="add-amount" placeholder="0.00"></div>
+                <div class="quick-amounts">
+                    <button class="quick-btn" data-val="500">+ 500</button>
+                    <button class="quick-btn" data-val="1000">+ 1000</button>
+                    <button class="quick-btn" data-val="5000">+ 5000</button>
+                </div>
+                <button class="primary-btn" id="confirm-add">Deposit</button>
+                <p id="add-error" class="error-msg"></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="bill-modal">
+        <div class="modal-card">
+            <div class="modal-header"><h3>Pay Bill</h3><button class="close-modal">×</button></div>
+            <div class="modal-body">
+                <select id="bill-type">
+                    <option value="Electricity">Electricity (Desco)</option>
+                    <option value="Internet">Internet</option>
+                    <option value="Water">Water (WASA)</option>
+                </select>
+                <input type="text" id="bill-account" placeholder="Account / Meter Number">
+                <div class="amount-group"><span>৳</span><input type="number" id="bill-amount" placeholder="0.00"></div>
+                <button class="primary-btn" id="confirm-bill">Pay Bill</button>
+                <p id="bill-error" class="error-msg"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/storage.js"></script>
+    <script src="assets/js/dashboard.js"></script>
+</body>
+</html>
